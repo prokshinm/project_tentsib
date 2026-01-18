@@ -1,0 +1,79 @@
+@use './helpers' as *;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  transition: var(--transition);
+}
+
+html{
+  &.is-locked{
+    overflow-y: hidden;
+  }
+}
+
+body{
+  font-family: 'Open Sans', serif;
+  font-size: fluid(15,17);
+  font-weight: 400;
+  color: var(--color-black-80-text);
+  background-color: var(--color-light);
+}
+
+h1,.h1{
+  font-weight: 700;
+  font-size: fluid(28,42);
+  color: var(--color-light);
+}
+
+h2,.h2{
+  font-weight: 600;
+  font-size: fluid(24,32);
+  color: var(--color-black-70-title);
+}
+
+h3,.h3{
+  font-weight: 600;
+  font-size: fluid(20,24);
+  color: var(--color-black-70-title);
+}
+
+a{
+  color: inherit;
+  text-decoration: none;
+}
+
+select,input,button,a{
+  border: none;
+  padding: 0;
+  margin: 0;
+  background-color: transparent;
+
+  &:focus-visible{
+    outline-offset: 2px;
+    outline: 2px dotted var(--color-black-80-text);
+    border-radius: 4px;
+  }
+}
+
+.container{
+  max-width: var(--project-width);
+  margin-inline: auto;
+  padding-inline: var(--project-padding-inline);
+}
+
+a:not(:has(.button)){
+  @include hover{
+    color: var(--color-yellow);
+  }
+}
+
+.visible-mobile{
+  @include mobile-above{
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    position: absolute !important;
+  }
+}

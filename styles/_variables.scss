@@ -1,0 +1,21 @@
+@use './helpers' as *;
+
+:root{
+  --color-light: #fff;
+  --color-black-80: #1D1C1C;
+  --color-black-80-text: #333333;
+  --color-black-70-title: #4C4C4C;
+  --color-grey-30: #EEEEEE;
+  --color-grey-50-line: #D0D0D0;
+  --color-grey-80: #959495;
+  --color-yellow: #FFB806;
+  --color-grey-link: #CCCCCC;
+  --color-grey-alt: #E2E2E2;
+  --color-grey-dark: #303030;
+
+  --project-width: 1170px;
+  --project-padding-inline: 15px;
+  --section-margin-block: fluid(40,50);
+
+  --transition: all 0.3s ease;
+}

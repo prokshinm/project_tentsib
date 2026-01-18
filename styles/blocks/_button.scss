@@ -1,0 +1,25 @@
+@use './../helpers' as *;
+
+.button{
+  @include flex-center;
+  column-gap: 10px;
+  height: fluid(40,50);
+
+  background-color: var(--color-black-80-text);
+  color: var(--color-light);
+  border-radius: 5px;
+
+  @include mobile{
+    column-gap: 12px;
+  }
+  
+  @include hover{
+    background-color: var(--color-yellow);
+    color: var(--color-light);
+  }
+
+  &--yellow{
+    background-color: var(--color-yellow);
+    color: var(--color-black-80-text);
+  }
+}

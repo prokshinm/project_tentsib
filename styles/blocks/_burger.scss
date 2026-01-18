@@ -1,0 +1,37 @@
+@use './../helpers' as *;
+
+.burger{
+  @include flex-center;
+  @include square(30);
+  flex-direction: column;
+  row-gap: 6px;
+  z-index: 300;
+
+  @include hover{
+    span{
+      background-color: var(--color-black-80);
+    }
+  }
+
+  &.is-opened{
+    span{
+      &:first-child{
+        rotate: 45deg;
+        translate: 0 4px;
+      }
+
+      &:last-child{
+        rotate: -45deg;
+        translate: 0 -4px;
+      }
+    }
+  }
+
+  span{
+    display: block;
+    width: 24px;
+    height: 2px;
+    border-radius: 5px;
+    background-color: var(--color-yellow);
+  }
+}

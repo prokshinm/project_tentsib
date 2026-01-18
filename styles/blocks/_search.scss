@@ -1,0 +1,91 @@
+@use './../helpers' as *;
+
+.search{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 0 12px 25px;
+  border-radius: 6px;
+  margin-left: auto;
+  margin-right: 10px;
+  border: 1px solid transparent;
+
+  &.is-opened{
+    border-color: var(--color-black-80-text);
+    padding: 12px 25px;
+  }
+
+  @include mobile{
+    margin-right: 0;
+
+    &.is-opened{
+      padding: 12px;
+    }
+  }
+
+  &__input{
+    width: 0;
+    padding-right: 0;
+    height: 26px;
+
+    @include mobile{
+      height: 22px;
+    }
+
+    &.is-opened{
+      padding-right: 10px;
+      width: 300px;
+
+      @include tablet{
+        width: 200px;
+      }
+      @include mobile-s{
+        width: 100px;
+      }
+    }
+
+    &:focus-visible{
+      outline: none;
+      visibility: hidden;
+    }
+
+    @include hover{
+      cursor: pointer;
+    }
+  }
+
+  &__close{
+    opacity: 0;
+    visibility: hidden;
+    position: absolute;
+
+    &.is-showing {
+      position: relative;
+      opacity: 1;
+      visibility: visible;
+      border-right: 1px solid var(--color-black-80-text);
+      margin-right: 10px;
+      padding-right: 10px;
+    }
+
+    @include hover{
+      color: var(--color-yellow);
+    }
+  }
+
+  &__button{
+    display: flex;
+    align-items: center;
+    column-gap: 5px;
+
+    @include hover{
+      color: var(--color-yellow);
+    }
+  }
+
+  &__text{
+    @include mobile{
+      display: none;
+    }
+  }
+}
